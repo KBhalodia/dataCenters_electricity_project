@@ -315,71 +315,52 @@
       "log_gdp_pc": 0.747
     }
   },
-  "model_rows": {
-    "train": 867,
-    "test": 306,
-    "train_years": [
-      2003,
-      2019
-    ],
-    "test_years": [
-      2020,
-      2025
-    ]
-  },
   "model_table": [
     {
-      "model": "Baseline A: training-average change",
-      "MAE": 4.27,
-      "RMSE": 6.25,
+      "Model": "Baseline Average",
+      "MAE": 4.268,
+      "RMSE": 6.245,
       "R2": -0.061
     },
     {
-      "model": "Baseline B: same change as last year",
-      "MAE": 5.34,
-      "RMSE": 7.91,
+      "Model": "Baseline Previous Year",
+      "MAE": 5.345,
+      "RMSE": 7.912,
       "R2": -0.702
     },
     {
-      "model": "Linear regression",
-      "MAE": 4.1,
-      "RMSE": 5.87,
-      "R2": 0.064
+      "Model": "Linear Regression",
+      "MAE": 4.288,
+      "RMSE": 6.327,
+      "R2": -0.089
     },
     {
-      "model": "Random forest",
-      "MAE": 3.95,
-      "RMSE": 5.77,
-      "R2": 0.096
-    },
-    {
-      "model": "Random forest (no data center features)",
-      "MAE": 3.99,
-      "RMSE": 5.88,
-      "R2": 0.061
+      "Model": "Random Forest",
+      "MAE": 4.196,
+      "RMSE": 6.292,
+      "R2": -0.077
     }
   ],
-  "rf_best_params": {
-    "max_depth": 3,
-    "min_samples_leaf": 5
-  },
   "rf_importance": {
-    "lag_ind_growth": 0.042,
-    "dc_per_100k": 0.044,
-    "planned_mw": 0.077,
-    "lag_res_growth": 0.085,
-    "lag_com_growth": 0.137,
-    "lag_price_chg": 0.267,
-    "lag_inflation": 0.349
+    "previous_price_change": 0.397,
+    "previous_price": 0.394,
+    "previous_com_growth": 0.157,
+    "previous_res_growth": 0.052
   },
-  "rf_mae_by_year": {
-    "2020": 2.32,
-    "2021": 2.68,
-    "2022": 6.09,
-    "2023": 5.66,
-    "2024": 3.71,
-    "2025": 3.26
-  },
+  "rf_ablation": [
+    {
+      "Model": "With Commercial Growth",
+      "MAE": 4.196,
+      "RMSE": 6.292,
+      "R2": -0.077
+    },
+    {
+      "Model": "Without Commercial Growth",
+      "MAE": 4.285,
+      "RMSE": 6.413,
+      "R2": -0.118
+    }
+  ],
   "ols_m1": {
     "n": 51,
     "R2": 0.073,

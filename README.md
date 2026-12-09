@@ -8,9 +8,11 @@ Sia Risbud · Avantika Banerjee · Kavya Bhalodia
   - `owid_energy.csv` — country-year electricity demand, generation, renewables (Ember + Energy Institute via github.com/owid/energy-data)
   - `wb_gdp.csv`, `wb_inflation.csv` — World Bank GDP and CPI inflation (via github.com/datasets/gdp and /inflation)
   - `eurostat_household_prices.csv` — Eurostat nrg_pc_204, household electricity prices for ~40 European countries, twice a year 2007–2026
-- `sql/schema.sql` — tables, keys, indexes · `sql/views.sql` — `v_state_year`, `v_country_year`
-- `notebooks/project_pipeline.ipynb` — clean → load into PostgreSQL → EDA → models
-- `figures/` — charts the notebook saves · `results.json` — every number quoted in the report
+  - `sql/schema.sql` — tables, keys, indexes · `sql/views.sql` — `v_state_year`, `v_country_year`
+  - `notebooks/project_pipeline.ipynb` — main pipeline: clean → PostgreSQL → runs 02 → views → EDA → regressions with p-values → runs 03
+  - `notebooks/02_cleaning_round2.ipynb` — deduplication + recovering locations → table data_centers_clean
+  - `notebooks/03_regression_random_forest.ipynb` — baselines, linear regression, Random Forest (time-based split) → results CSVs in data_clean/
+  - `figures/` — charts the notebook saves · `results.json` — every number quoted in the report
 
 ## Run it
 1. Install PostgreSQL and create a database: `createdb electricity_dc`
