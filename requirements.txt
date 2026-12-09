@@ -1,0 +1,13 @@
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+statsmodels
+sqlalchemy
+psycopg2-binary
+pycountry
+reverse_geocoder
+jupyter
+streamlit
+rapidfuzz
