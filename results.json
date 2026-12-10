@@ -1,0 +1,415 @@
+{
+  "raw_rows": {
+    "data_centers": 25757,
+    "eia_monthly": 63036,
+    "owid": 23377,
+    "wb_gdp": 14811,
+    "wb_inflation": 11547,
+    "eurostat": 83925
+  },
+  "dc_missing_pct": {
+    "country": 32.0,
+    "state": 73.0,
+    "city": 61.5,
+    "status": 94.2,
+    "capacity_mw": 96.7,
+    "latitude": 94.6
+  },
+  "dc_country_spellings": 182,
+  "dc_country_unmatched_rows": 8262,
+  "dc_countries_after": 151,
+  "us_state_fill": {
+    "us_rows": 9270,
+    "step1_state_column": 3339,
+    "step2_address": 1,
+    "step3_coordinates_filled": 2216,
+    "labels_corrected_by_coords_or_city": 239,
+    "step4_city_lookup": 1720,
+    "still_unknown": 1994
+  },
+  "dc_duplicates_removed": 123,
+  "dc_clean_rows": 25634,
+  "dc_status_counts": {
+    "Unknown": 24146,
+    "Planned": 887,
+    "Operating": 592,
+    "Canceled": 9
+  },
+  "dc_capacity_known": 847,
+  "dc_us_rows_clean": 9229,
+  "eia_missing": {
+    "sales_million_kwh": 5,
+    "customers": 17136
+  },
+  "eia_span": [
+    "2001-01-01",
+    "2026-09-01"
+  ],
+  "eia_customers_missing_before": "2008-01-01",
+  "owid_rows_after_filter": 5549,
+  "wb_rows_after_filter": 5427,
+  "eurostat_unmatched_geo": [
+    "Euro area (EA11-1999, EA12-2001, EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026)",
+    "European Union - 27 countries (from 2020)"
+  ],
+  "eurostat_rows_after_filter": 740,
+  "eurostat_countries": 41,
+  "eurostat_flagged_rows": 25,
+  "db_row_counts": {
+    "countries": 232,
+    "states": 51,
+    "data_centers": 25634,
+    "state_electricity_monthly": 63036,
+    "country_energy_yearly": 5549,
+    "economic_indicators": 5427,
+    "country_household_prices": 740,
+    "data_centers_clean": 19281
+  },
+  "state_year_rows": 1275,
+  "country_year_rows": 5549,
+  "state_year_span": [
+    2001,
+    2025
+  ],
+  "top5_states": [
+    [
+      "TX",
+      994
+    ],
+    [
+      "VA",
+      918
+    ],
+    [
+      "CA",
+      642
+    ],
+    [
+      "IL",
+      383
+    ],
+    [
+      "NY",
+      339
+    ]
+  ],
+  "top5_share": 49.0,
+  "price_trend": {
+    "2015": {
+      "Other 41 states": 12.99,
+      "Top-10 data center density": 11.8
+    },
+    "2019": {
+      "Other 41 states": 13.39,
+      "Top-10 data center density": 12.1
+    },
+    "2025": {
+      "Other 41 states": 17.84,
+      "Top-10 data center density": 15.8
+    }
+  },
+  "top10_density_states": [
+    "DC",
+    "VA",
+    "AZ",
+    "TX",
+    "IL",
+    "WA",
+    "NE",
+    "GA",
+    "NJ",
+    "VT"
+  ],
+  "va": {
+    "com_twh_2015": 48.3,
+    "com_twh_2025": 86.6,
+    "res_price_2015": 11.37,
+    "res_price_2025": 15.28
+  },
+  "corr_dc_price": 0.271,
+  "price_change_summary": {
+    "count": 51.0,
+    "mean": 28.9,
+    "std": 12.6,
+    "min": 9.4,
+    "25%": 20.5,
+    "50%": 27.2,
+    "75%": 35.7,
+    "max": 68.8
+  },
+  "corr_matrix": {
+    "price_change_pct": {
+      "price_change_pct": 1.0,
+      "log_dc_per_100k": 0.27,
+      "com_sales_growth_pct": -0.27,
+      "res_sales_growth_pct": -0.36,
+      "planned_mw": 0.0,
+      "price_2019": 0.23
+    },
+    "log_dc_per_100k": {
+      "price_change_pct": 0.27,
+      "log_dc_per_100k": 1.0,
+      "com_sales_growth_pct": 0.27,
+      "res_sales_growth_pct": 0.01,
+      "planned_mw": 0.35,
+      "price_2019": -0.15
+    },
+    "com_sales_growth_pct": {
+      "price_change_pct": -0.27,
+      "log_dc_per_100k": 0.27,
+      "com_sales_growth_pct": 1.0,
+      "res_sales_growth_pct": -0.02,
+      "planned_mw": 0.24,
+      "price_2019": -0.39
+    },
+    "res_sales_growth_pct": {
+      "price_change_pct": -0.36,
+      "log_dc_per_100k": 0.01,
+      "com_sales_growth_pct": -0.02,
+      "res_sales_growth_pct": 1.0,
+      "planned_mw": 0.11,
+      "price_2019": -0.09
+    },
+    "planned_mw": {
+      "price_change_pct": 0.0,
+      "log_dc_per_100k": 0.35,
+      "com_sales_growth_pct": 0.24,
+      "res_sales_growth_pct": 0.11,
+      "planned_mw": 1.0,
+      "price_2019": -0.17
+    },
+    "price_2019": {
+      "price_change_pct": 0.23,
+      "log_dc_per_100k": -0.15,
+      "com_sales_growth_pct": -0.39,
+      "res_sales_growth_pct": -0.09,
+      "planned_mw": -0.17,
+      "price_2019": 1.0
+    }
+  },
+  "country_n_2023": 137,
+  "country_corr": 0.648,
+  "top_countries": [
+    [
+      "USA",
+      9253
+    ],
+    [
+      "GBR",
+      635
+    ],
+    [
+      "CHN",
+      538
+    ],
+    [
+      "DEU",
+      512
+    ],
+    [
+      "FRA",
+      504
+    ]
+  ],
+  "usa_share_of_located": 54.4,
+  "top10_density_countries": [
+    "SGP",
+    "USA",
+    "NLD",
+    "CYP",
+    "NZL",
+    "CHE",
+    "IRL",
+    "HKG",
+    "LVA",
+    "AUS"
+  ],
+  "country_demand_trend": {
+    "2005": {
+      "Other countries": 1446.0,
+      "Top-10 data center density": 7863.0
+    },
+    "2015": {
+      "Other countries": 1814.0,
+      "Top-10 data center density": 7367.0
+    },
+    "2024": {
+      "Other countries": 2001.0,
+      "Top-10 data center density": 7024.0
+    }
+  },
+  "country_growth_n": 137,
+  "country_growth_corr": -0.456,
+  "country_growth_median_top_vs_rest": [
+    1.0,
+    29.0
+  ],
+  "eu_n": 34,
+  "eu_price_change_summary": {
+    "count": 34.0,
+    "mean": 37.3,
+    "std": 26.8,
+    "min": -4.3,
+    "25%": 18.5,
+    "50%": 32.0,
+    "75%": 49.5,
+    "max": 110.0
+  },
+  "eu_corr": -0.174,
+  "eu_top_quarter": [
+    "CYP",
+    "DNK",
+    "EST",
+    "FIN",
+    "IRL",
+    "LUX",
+    "LVA",
+    "MLT",
+    "NLD"
+  ],
+  "eu_trend": {
+    "2019": {
+      "Other European countries": 0.157,
+      "Top quarter data center density": 0.18
+    },
+    "2022": {
+      "Other European countries": 0.202,
+      "Top quarter data center density": 0.235
+    },
+    "2025": {
+      "Other European countries": 0.206,
+      "Top quarter data center density": 0.247
+    }
+  },
+  "eu_ols_m1": {
+    "n": 34,
+    "R2": 0.03,
+    "adjR2": -0.0,
+    "coef": {
+      "Intercept": 42.953,
+      "log_dc_per_million": -3.782
+    },
+    "p": {
+      "Intercept": 0.0,
+      "log_dc_per_million": 0.422
+    }
+  },
+  "eu_ols_m2": {
+    "n": 34,
+    "R2": 0.14,
+    "adjR2": -0.014,
+    "coef": {
+      "Intercept": 81.628,
+      "log_dc_per_million": 1.47,
+      "price_2019_eur": -43.974,
+      "renew_change_pts": -0.185,
+      "demand_growth_pct": -0.956,
+      "log_gdp_pc": -3.577
+    },
+    "p": {
+      "Intercept": 0.433,
+      "log_dc_per_million": 0.8,
+      "price_2019_eur": 0.602,
+      "renew_change_pts": 0.738,
+      "demand_growth_pct": 0.106,
+      "log_gdp_pc": 0.747
+    }
+  },
+  "model_table": [
+    {
+      "Model": "Baseline Average",
+      "MAE": 4.268,
+      "RMSE": 6.245,
+      "R2": -0.061
+    },
+    {
+      "Model": "Baseline Previous Year",
+      "MAE": 5.345,
+      "RMSE": 7.912,
+      "R2": -0.702
+    },
+    {
+      "Model": "Linear Regression",
+      "MAE": 4.288,
+      "RMSE": 6.327,
+      "R2": -0.089
+    },
+    {
+      "Model": "Random Forest",
+      "MAE": 4.192,
+      "RMSE": 6.291,
+      "R2": -0.076
+    }
+  ],
+  "rf_importance": {
+    "previous_price": 0.398,
+    "previous_price_change": 0.398,
+    "previous_com_growth": 0.155,
+    "previous_res_growth": 0.049
+  },
+  "rf_ablation": [
+    {
+      "Model": "With Commercial Growth",
+      "MAE": 4.192,
+      "RMSE": 6.291,
+      "R2": -0.076
+    },
+    {
+      "Model": "Without Commercial Growth",
+      "MAE": 4.283,
+      "RMSE": 6.411,
+      "R2": -0.118
+    }
+  ],
+  "ols_m1": {
+    "n": 51,
+    "R2": 0.073,
+    "adjR2": 0.055,
+    "coef": {
+      "Intercept": 21.841,
+      "log_dc_per_100k": 5.151
+    },
+    "p": {
+      "Intercept": 0.0,
+      "log_dc_per_100k": 0.136
+    }
+  },
+  "ols_m2": {
+    "n": 51,
+    "R2": 0.348,
+    "adjR2": 0.292,
+    "coef": {
+      "Intercept": 21.495,
+      "log_dc_per_100k": 7.292,
+      "com_sales_growth_pct": -0.206,
+      "res_sales_growth_pct": -1.015,
+      "price_2019": 0.349
+    },
+    "p": {
+      "Intercept": 0.001,
+      "log_dc_per_100k": 0.002,
+      "com_sales_growth_pct": 0.045,
+      "res_sales_growth_pct": 0.02,
+      "price_2019": 0.417
+    }
+  },
+  "ols_m2_noDC": {
+    "n": 50,
+    "R2": 0.229,
+    "adjR2": 0.161,
+    "coef": {
+      "Intercept": 21.8,
+      "log_dc_per_100k": 5.033,
+      "com_sales_growth_pct": -0.159,
+      "res_sales_growth_pct": -0.839,
+      "price_2019": 0.418
+    },
+    "p": {
+      "Intercept": 0.001,
+      "log_dc_per_100k": 0.033,
+      "com_sales_growth_pct": 0.119,
+      "res_sales_growth_pct": 0.052,
+      "price_2019": 0.333
+    }
+  }
+}
