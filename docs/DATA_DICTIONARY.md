@@ -14,7 +14,7 @@ One row per country used anywhere in the project.
 | Column | Type | Meaning |
 |---|---|---|
 | `iso3` | CHAR(3), **PK** | 3-letter country code, e.g. `USA`, `GBR`, `DEU` |
-| `name` | TEXT | Country name from the `pycountry` library (falls back to the code if unknown, e.g. `XKX` = Kosovo) |
+| `name` | TEXT | Country name from the `pycountry` library. If `pycountry` doesn't know the code, the code itself is stored (e.g. Kosovo is stored with name `XKX`) |
 
 ### `states` — 51 rows
 The 50 U.S. states plus Washington DC.
@@ -41,7 +41,7 @@ The global data center list after the main notebook's cleaning: country spelling
 | `country_iso3` | CHAR(3), **FK → countries** | Country code |
 | `status` | TEXT | `Operating`, `Planned`, `Canceled` or `Unknown`. Blank status was set to `Unknown` (treated as an existing listing) |
 | `capacity_mw` | NUMERIC | Power capacity in megawatts. Known for only 847 rows; zero or negative values were set to empty |
-| `latitude`, `longitude` | NUMERIC | Map coordinates (mostly missing) |
+| `latitude`, `longitude` | NUMERIC | Map coordinates: the exact point if listed, otherwise the city center. About half (53%) are still missing |
 
 ### `data_centers_clean` — 19,281 rows (cleaning round 2)
 The final, trustworthy list. **This is the table the views and the analysis actually use.** Built in `02_cleaning_round2.ipynb` by merging near-duplicates and recovering locations from facility names. Also saved as `data_clean/data_centers_clean.csv`.
@@ -51,7 +51,7 @@ It has the same columns as `data_centers` (except `dc_id`), plus two new ones:
 | Column | Type | Meaning |
 |---|---|---|
 | `copies` | INT | How many rows from `data_centers` were merged into this one facility (1 = no duplicates found) |
-| `location_source` | TEXT | `name` if the country was guessed from the facility's name (e.g. "Krakow Data Center" → Poland); empty if it came from the source data |
+| `location_source` | TEXT | `name` if the country was taken from the facility's name (e.g. "Krakow Data Center" → Poland); empty otherwise. **Exception:** 378 rows that were flagged for review and then accepted also got their country from the name, but are left empty here |
 
 > Note: this table is written by pandas (`to_sql`), so it has **no primary key or foreign keys** in the database, even though `state_code` and `country_iso3` contain the same codes as the lookup tables.
 
@@ -148,9 +148,11 @@ One row per country per year: energy, economy, data centers and European prices 
 
 | File | What it holds |
 |---|---|
+| `data_centers_clean.csv` | Copy of the `data_centers_clean` table |
 | `state_counts_before_after.csv` | Data centers per state before vs. after cleaning round 2, with % change |
 | `model_results.csv` | MAE, RMSE and R² for the baselines, linear regression and random forest |
 | `regression_comparison.csv` | Simple vs. multiple linear regression (RMSE, R²) |
 | `regression_coefficients.csv` | How much each input moves the multiple regression's prediction |
 | `rf_comparison.csv` | Random forest with vs. without commercial-sales growth |
 | `feature_importance.csv` | Which inputs the random forest relied on most |
+| `rf_error_by_year.csv` | Random forest vs. baseline error for each test year, 2020–2025 (from the error-by-year cell in notebook 03) |
